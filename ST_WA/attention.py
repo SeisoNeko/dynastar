@@ -40,7 +40,7 @@ class TemporalAttention(nn.Module):
         x = torch.cat(torch.split(x, batch_size, dim=0), dim=-1)
 
         x = self.projection1(x)
-        x = F.tanh(x)
+        x = torch.tanh(x)
         x = self.projection2(x)
         return x
 
