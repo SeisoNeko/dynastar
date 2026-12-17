@@ -291,7 +291,6 @@ class ParameterGenerator(nn.Module):
         self.dynamic = dynamic
 
         if self.dynamic:
-            print('Using DYNAMIC')
             self.weight_generator = nn.Sequential(*[
                 nn.Linear(memory_size, 32),
                 nn.ReLU(),
@@ -307,7 +306,6 @@ class ParameterGenerator(nn.Module):
                 nn.Linear(5, output_dim)
             ])
         else:
-            print('Using FC')
             self.weights = nn.Parameter(torch.rand(input_dim, output_dim), requires_grad=True)
             self.biases = nn.Parameter(torch.rand(input_dim), requires_grad=True)
 
